@@ -49,7 +49,8 @@ const handler = NextAuth({
 
         // 2. Check registered users saved as JSON in the special API route
         try {
-          const baseUrl = process.env.NEXTAUTH_URL || 'http://localhost:3000';
+       //   const baseUrl = process.env.NEXTAUTH_URL || 'http://localhost:3000';
+       const baseUrl = process.env.NEXTAUTH_URL; 
           const res = await fetch(`${baseUrl}/api/users`);
           if (res.ok) {
             const registeredUsers = await res.json();
